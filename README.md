@@ -10,6 +10,10 @@
 [![MCP Compatible](https://img.shields.io/badge/MCP-1.0%20Compatible-22c55e?style=flat-square)](https://modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
+**[Connect to Hosted MCP](https://beatapi.io/mcp)** in a Streamable HTTP client with a private Bearer credential. Use the hosted discovery tools to inspect the live image model before generating. The local server below adds model-specific tools and offline pricing. [Client setup](https://docs.beatapi.io/integrations/mcp)
+
+[Prompt examples on GitHub](https://github.com/BeatAPI/awesome-nano-banana-3-prompts) · [Upcoming BeatAPI prompt gallery](https://beatapi.io/nano-banana-3-prompts?utm_source=github&utm_medium=readme&utm_campaign=neon-banana-mcp)
+
 > **Watchlist Notice:** **Neon Banana** is the pre-release codename spotted in Google Antigravity IDE for **[Nano Banana 3.0](https://beatapi.io/nano-banana-3-api)** (also tracked as `Gempix 3 Pro` / `GEMPIX 3`; see **[What Is Nano Banana 3.0? Release Timeline & SDK 3.8.0 Breakdown](https://beatapi.io/blog/what-is-nano-banana-3)**). While Nano Banana 3.0 is coming soon to BeatAPI (adding 512–8K & custom sizes, `TRANSPARENT` PNG, layered `SVG_LAYERING`, `UPSCALE`, and `BASE_IMAGE` + `MASK` edits verified in `google-genai` 3.8.0), this repository ships production-ready BeatAPI integrations running today on live **Nano Banana 2.1** (`nano-banana-2.1`) and **Nano Banana Pro** (`nano-banana-pro`), with `BEATAPI_MODEL` overridable on Day 0.
 
 Production-ready **TypeScript Model Context Protocol (MCP) server** for **Neon Banana / Nano Banana 3.0** on BeatAPI (`POST /v1/images/tasks`, default live route `nano-banana-2.1`). Supports both **stdio** (Claude Desktop, Claude Code, Cursor, Windsurf, Cline, Glama) and **Streamable HTTP** (`/mcp`) with built-in `Idempotency-Key` protection, local file uploads via `POST /v1/files`, and zero-key offline pricing inspection.
@@ -17,7 +21,7 @@ Production-ready **TypeScript Model Context Protocol (MCP) server** for **Neon B
 - **Live Model Page & Playground:** [beatapi.io/nano-banana-3-api](https://beatapi.io/nano-banana-3-api)
 - **Release Timeline & SDK 3.8.0 Guide:** [What Is Nano Banana 3.0? Release Timeline, SDK 3.8.0 & Real Use Cases](https://beatapi.io/blog/what-is-nano-banana-3)
 - **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
-- **Get a BeatAPI API Key:** [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys)
+- **Get a BeatAPI API Key:** [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/apikeys)
 
 ## Architecture
 
@@ -54,7 +58,9 @@ flowchart LR
 
 Failed or moderation-blocked jobs are refunded automatically on BeatAPI. Pay-as-you-go with one Bearer API key across all video, image, audio, and LLM endpoints.
 
-## Available MCP Tools & Resources
+## Local MCP Tools & Resources
+
+The file upload tool reads files on the machine running stdio. HTTP clients use public reference URLs and send their own Bearer credential with each request.
 
 | Tool | BeatAPI Endpoint | Description |
 | --- | --- | --- |
@@ -97,7 +103,7 @@ git clone https://github.com/BeatAPI/neon-banana-mcp.git
 cd neon-banana-mcp
 npm install && npm test
 BEATAPI_API_KEY=sk-your-key npm start            # stdio transport (default)
-BEATAPI_API_KEY=sk-your-key npm run start:http   # Streamable HTTP at http://localhost:8000/mcp
+npm run start:http   # Streamable HTTP at http://localhost:8000/mcp
 ```
 
 ### 4. Docker (stdio & HTTP)
@@ -109,7 +115,7 @@ docker build -t beatapi-neon-banana-mcp .
 docker run --rm -i -e BEATAPI_API_KEY="$BEATAPI_API_KEY" beatapi-neon-banana-mcp
 
 # Streamable HTTP mode (remote gateways)
-docker run --rm -p 8000:8000 -e MCP_TRANSPORT=http -e BEATAPI_API_KEY="$BEATAPI_API_KEY" beatapi-neon-banana-mcp
+docker run --rm -p 127.0.0.1:8000:8000 -e MCP_TRANSPORT=http beatapi-neon-banana-mcp
 ```
 
 ## Example Agent Prompts
@@ -157,7 +163,7 @@ curl -sS -X POST "https://api.beatapi.io/v1/images/tasks" \
 
 | Environment Variable | Default | Purpose |
 | --- | --- | --- |
-| `BEATAPI_API_KEY` | *(required for generation)* | Bearer key from [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys). `neon_banana_pricing_and_specs` works with no key. |
+| `BEATAPI_API_KEY` | *(required for generation)* | Bearer key from [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/apikeys). `neon_banana_pricing_and_specs` works with no key. |
 | `BEATAPI_MODEL` | `nano-banana-2.1` | Runtime model override for Day-0 switching (live options: `nano-banana-2.1`, `nano-banana-pro`, `nano-banana-2`). |
 | `BEATAPI_BASE_URL` | `https://api.beatapi.io` | BeatAPI gateway base URL. |
 | `MCP_TRANSPORT` | `stdio` | Set to `http` (or pass `--http`) to serve Streamable HTTP MCP at `/mcp`. |
@@ -178,7 +184,7 @@ curl -sS -X POST "https://api.beatapi.io/v1/images/tasks" \
 
 | HTTP Status | Meaning | How to Fix |
 | --- | --- | --- |
-| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys). |
+| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/apikeys). |
 | `402 Payment Required` | Insufficient USD balance for selected tier | Top up your BeatAPI balance; failed jobs are refunded automatically. |
 | `413 / 415` | Upload file exceeds size limit or unsupported MIME | Keep images/audio ≤ 50 MB and videos ≤ 100 MB; send raw bytes with exact `Content-Type` & `Content-Length`. |
 | `422 Unprocessable Entity` | Parameter outside live model contract | Verify resolution, aspect ratio, duration, and reference counts against the live model spec. |

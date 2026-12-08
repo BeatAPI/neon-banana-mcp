@@ -40,7 +40,7 @@ async function submit(client: BeatApiClient, payload: Record<string, unknown>, w
   return okJson(summarize(await client.pollUntilDone(created.id, timeout)));
 }
 
-export function createMcpServer(options?: { apiKey?: string; baseUrl?: string }): McpServer {
+export function createMcpServer(options?: { apiKey?: string; baseUrl?: string; localUploads?: boolean }): McpServer {
   const client = new BeatApiClient(options);
   const server = new McpServer({ name: SERVER_NAME, version: SERVER_VERSION });
 
@@ -120,14 +120,16 @@ export function createMcpServer(options?: { apiKey?: string; baseUrl?: string })
     },
   );
 
-  server.tool(
-    'neon_banana_upload_file',
-    'Upload a local PNG/JPEG/WebP image (≤50 MB) to BeatAPI POST /v1/files and return a public HTTPS URL.',
-    { file_path: z.string().min(1) },
-    async (args) => {
-      try { return okJson(await client.uploadFile(args.file_path)); } catch (e) { return errJson(e); }
-    },
-  );
+  if (options?.localUploads !== false) {
+    server.tool(
+      'neon_banana_upload_file',
+      'Upload a local PNG/JPEG/WebP image (≤50 MB) to BeatAPI POST /v1/files and return a public HTTPS URL.',
+      { file_path: z.string().min(1) },
+      async (args) => {
+        try { return okJson(await client.uploadFile(args.file_path)); } catch (e) { return errJson(e); }
+      },
+    );
+  }
 
   server.tool(
     'neon_banana_pricing_and_specs',

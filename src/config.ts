@@ -63,7 +63,7 @@ export const MODEL_SPECS = {
   ],
   "livePageUrl": "https://beatapi.io/nano-banana-3-api",
   "modelsDirectoryUrl": "https://beatapi.io/models",
-  "apiKeysUrl": "https://beatapi.io/dashboard/api-keys"
+  "apiKeysUrl": "https://beatapi.io/dashboard/apikeys"
 } as const;
 
 export function resolveBaseUrl(override?: string): string {
