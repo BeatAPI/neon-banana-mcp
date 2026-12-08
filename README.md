@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Neon Banana / Nano Banana 3 MCP Server by BeatAPI" width="100%" />
+</p>
+
 # Neon Banana / Nano Banana 3 API MCP Server — Claude, Cursor & Windsurf (by BeatAPI)
 
 [![CI](https://github.com/BeatAPI/neon-banana-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/neon-banana-mcp/actions/workflows/ci.yml)
@@ -22,7 +26,7 @@ flowchart LR
   B -->|"Optional local media"| C["POST /v1/files"]
   C -->|"Public HTTPS URL"| B
   B -->|"Idempotency-Key + model=nano-banana-2.1"| D["POST /v1/images/tasks"]
-  D -->|"task_id"| E["Poll GET /v1/tasks/{id}"]
+  D -->|"task_id"| E["Poll GET /v1/tasks/{id} or Webhook"]
   E -->|"succeeded"| F["PNG / JPEG Image URL + Usage Receipt"]
   E -->|"failed / moderated"| G["100% Automatic Refund"]
 ```
@@ -113,6 +117,20 @@ docker run --rm -p 8000:8000 -e MCP_TRANSPORT=http -e BEATAPI_API_KEY="$BEATAPI_
 - *"Generate a 2K 16:9 editorial product shot of matte titanium headphones on dark slate with `neon_banana_generate_image`."*
 - *"Upload `./product.png` and `./background.png` via `neon_banana_upload_file`, then composite them with natural window shadows using `neon_banana_edit_image`."*
 - *"Switch to `nano-banana-pro` for a 4K poster with crisp headline typography."*
+
+## Production Prompt & Workflow Cookbook (Neon Banana Watchlist · Live NB 2.1 & Pro)
+
+Built for **luminous editorial lighting, product compositing, and Day-0 Neon Banana migration** on top of live `nano-banana-2.1` and `nano-banana-pro`:
+
+### Recipe 1: Specular Glass & Neon Editorial Product Shots
+> *"Macro commercial photography of a translucent cobalt-and-amber glass speaker resting on wet black obsidian, crisp cyan rim lighting and subtle refraction caustics, phase-one medium format sharpness."*
+- Tier: `model: "nano-banana-2.1"`, `resolution: "2K"`, `aspect_ratio: "4:5"` (**$0.018/image**).
+
+### Recipe 2: Multi-Subject Scene Remixing (Up to 14 References)
+- Combine character refs, lighting references, and environment plates in `images: [...]` while instructing exact relighting and color grading changes.
+
+### Recipe 3: Zero-Code Day-0 Model Switch
+- Pin `BEATAPI_MODEL` in your environment variables so the moment a confirmed Neon Banana gateway slug goes live, your pipelines switch immediately without code edits.
 
 ## Raw BeatAPI REST Equivalent
 

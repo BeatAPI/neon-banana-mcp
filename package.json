@@ -1,6 +1,6 @@
 {
   "name": "@beatapi/neon-banana-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "BeatAPI MCP server for Neon Banana: Neon Banana watchlist integration running today on BeatAPI live Nano Banana 2.1 & Pro (1K–4K generation & 14-image editing from $0.016/img).",
   "type": "module",
   "main": "dist/index.js",
