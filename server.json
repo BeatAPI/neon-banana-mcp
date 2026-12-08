@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.beatapi/neon-banana-mcp",
+  "description": "Neon Banana watchlist integration running today on BeatAPI live Nano Banana 2.1 & Pro (1K–4K generation & 14-image editing from $0.016/img).",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/BeatAPI/neon-banana-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@beatapi/neon-banana-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BEATAPI_API_KEY",
+          "description": "BeatAPI Bearer key from https://beatapi.io/dashboard/api-keys",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "BEATAPI_MODEL",
+          "description": "Optional model ID override (defaults to nano-banana-2.1)",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

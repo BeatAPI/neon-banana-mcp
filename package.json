@@ -1,0 +1,59 @@
+{
+  "name": "@beatapi/neon-banana-mcp",
+  "version": "1.0.0",
+  "description": "BeatAPI MCP server for Neon Banana: Neon Banana watchlist integration running today on BeatAPI live Nano Banana 2.1 & Pro (1K–4K generation & 14-image editing from $0.016/img).",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "neon-banana-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "start:http": "node dist/index.js --http",
+    "test": "npm run build && node --test test/server.test.mjs",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "neon-banana",
+    "neon-banana-api",
+    "nano-banana-3",
+    "nano-banana-2-1",
+    "ai-image-generation",
+    "image-editing",
+    "beatapi",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude",
+    "cursor"
+  ],
+  "author": "BeatAPI <support@beatapi.io>",
+  "license": "MIT",
+  "homepage": "https://beatapi.io/nano-banana-2-1-api",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BeatAPI/neon-banana-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BeatAPI/neon-banana-mcp/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "neon-banana": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:BeatAPI/neon-banana-mcp"
+      ],
+      "env": {
+        "BEATAPI_API_KEY": "sk-your-beatapi-key"
+      }
+    }
+  }
+}
