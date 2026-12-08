@@ -1,7 +1,7 @@
 {
   "name": "neon-banana-mcp",
-  "description": "BeatAPI MCP server for Neon Banana (live nano-banana-2.1) in Cursor, Claude, Windsurf, and any MCP client.",
-  "version": "1.1.0",
+  "description": "Official BeatAPI MCP server for Google Neon Banana (nano-banana-3: 512-8K, transparent PNG, layered SVG, masked edits).",
+  "version": "2.0.0",
   "author": {
     "name": "BeatAPI",
     "url": "https://beatapi.io"

@@ -13,8 +13,8 @@ startCommand:
       model:
         type: string
         title: BeatAPI Model ID
-        description: Live BeatAPI model ID (defaults to nano-banana-2.1)
-        default: nano-banana-2.1
+        description: Live BeatAPI model ID (defaults to nano-banana-3)
+        default: nano-banana-3
   commandFunction: |-
     (config) => ({
       command: "node",

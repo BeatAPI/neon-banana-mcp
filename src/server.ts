@@ -4,9 +4,11 @@ import { BeatApiClient, BeatApiError, type BeatApiTask, extractOutputUrl } from 
 import { LIVE_PAGE_URL, MODEL_SPECS, SERVER_NAME, SERVER_VERSION, resolveModel } from './config.js';
 
 const httpsUrl = z.string().url().startsWith('https://');
-const resolutionEnum = z.enum(["1K","2K","4K"] as [string, ...string[]]).default("1K");
-const ratioEnum = z.enum(["1:1","2:3","3:2","3:4","4:3","4:5","5:4","9:16","16:9","21:9","auto"] as [string, ...string[]]).default("1:1");
-const formatEnum = z.enum(['png', 'jpeg']).default('png');
+const resolutionEnum = z.enum(["512","1K","2K","4K","8K"] as [string, ...string[]]).default('1K');
+const ratioEnum = z.enum(["1:1","2:3","3:2","3:4","4:3","4:5","5:4","9:16","16:9","21:9","1:4","4:1","1:8","8:1","auto"] as [string, ...string[]]).default('1:1');
+const formatEnum = z.enum(['png', 'jpeg', 'svg']).default('png');
+const backgroundEnum = z.enum(['AUTO', 'TRANSPARENT', 'OPAQUE']).optional().describe('Background mode (TRANSPARENT returns alpha PNG; incompatible with jpeg).');
+const taskEnum = z.enum(['UPSCALE', 'SVG_LAYERING']).optional().describe('Optional dedicated Nano Banana 3 task: UPSCALE or SVG_LAYERING.');
 
 function okJson(data: unknown) {
   return { content: [{ type: 'text' as const, text: JSON.stringify(data, null, 2) }] };
@@ -50,13 +52,16 @@ export function createMcpServer(options?: { apiKey?: string; baseUrl?: string; l
 
   server.tool(
     'neon_banana_generate_image',
-    'Generate a 1K–4K image from text via BeatAPI (Neon Banana watchlist · defaults to live nano-banana-2.1, from $0.016/image).',
+    'Generate 512–8K images, native transparent PNGs, or layered editable SVGs with Google Neon Banana via BeatAPI (defaults to nano-banana-3; also supports nano-banana-2.1 & nano-banana-pro).',
     {
       prompt: z.string().min(1).max(5000),
-      model: z.string().optional().describe('Optional BeatAPI model ID override (defaults to nano-banana-2.1; also supports nano-banana-pro).'),
+      model: z.string().optional().describe('Optional BeatAPI model ID (defaults to nano-banana-3; live fallbacks: nano-banana-2.1, nano-banana-pro).'),
       resolution: resolutionEnum,
-      aspect_ratio: ratioEnum,
+      aspect_ratio: ratioEnum.optional(),
       output_format: formatEnum,
+      background: backgroundEnum,
+      task: taskEnum,
+      custom_size: z.string().regex(/^\d+x\d+$/).optional().describe('Exact pixel dimensions such as 1200x630 (omit aspect_ratio when set).'),
       callback_url: httpsUrl.optional(),
       wait_until_done: z.boolean().default(true),
       timeout_seconds: z.number().int().min(15).max(600).default(180),
@@ -67,8 +72,10 @@ export function createMcpServer(options?: { apiKey?: string; baseUrl?: string; l
           model: resolveModel(args.model),
           prompt: args.prompt,
           resolution: args.resolution,
-          aspect_ratio: args.aspect_ratio,
+          ...(args.custom_size ? { custom_size: args.custom_size } : { aspect_ratio: args.aspect_ratio ?? '1:1' }),
           output_format: args.output_format,
+          ...(args.background ? { background: args.background } : {}),
+          ...(args.task ? { task: args.task } : {}),
           ...(args.callback_url ? { callback_url: args.callback_url } : {}),
         }, args.wait_until_done, args.timeout_seconds);
       } catch (e) { return errJson(e); }
@@ -77,10 +84,13 @@ export function createMcpServer(options?: { apiKey?: string; baseUrl?: string; l
 
   server.tool(
     'neon_banana_edit_image',
-    'Edit or remix 1 to 14 reference images in 1K–4K via BeatAPI (nano-banana-2.1).',
+    'Edit, mask, decompose layers, upscale, or remix 1 to 14 reference images with Google Neon Banana via BeatAPI (nano-banana-3).',
     {
       prompt: z.string().min(1).max(5000),
       images: z.array(httpsUrl).min(1).max(14).describe('1 to 14 public HTTPS PNG/JPEG/WebP reference image URLs.'),
+      mask_url: httpsUrl.optional().describe('Optional exact-size black-and-white MASK HTTPS URL (white pixels mark regions to redraw).'),
+      background: backgroundEnum,
+      task: taskEnum,
       model: z.string().optional(),
       resolution: resolutionEnum,
       aspect_ratio: ratioEnum,
@@ -95,6 +105,9 @@ export function createMcpServer(options?: { apiKey?: string; baseUrl?: string; l
           model: resolveModel(args.model),
           prompt: args.prompt,
           images: args.images,
+          ...(args.mask_url ? { mask_url: args.mask_url } : {}),
+          ...(args.background ? { background: args.background } : {}),
+          ...(args.task ? { task: args.task } : {}),
           resolution: args.resolution,
           aspect_ratio: args.aspect_ratio,
           output_format: args.output_format,
@@ -133,7 +146,7 @@ export function createMcpServer(options?: { apiKey?: string; baseUrl?: string; l
 
   server.tool(
     'neon_banana_pricing_and_specs',
-    'Inspect Neon Banana watchlist status, live BeatAPI nano-banana-2.1 specs, and verified per-image pricing. Works without an API key.',
+    'Inspect official Google Neon Banana specs, BeatAPI model routing (nano-banana-3 / nano-banana-2.1 / nano-banana-pro), and pricing. Works without an API key.',
     {},
     async () => okJson(MODEL_SPECS),
   );
