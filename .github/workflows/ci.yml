@@ -20,4 +20,4 @@ jobs:
       - name: Check container health
         run: |
           docker run --name beatapi-mcp-smoke -d -p 127.0.0.1:8000:8000 -e MCP_TRANSPORT=http beatapi-mcp-test
-          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:8000/health
+          curl --fail --retry 15 --retry-all-errors --retry-delay 1 --max-time 3 http://127.0.0.1:8000/health
