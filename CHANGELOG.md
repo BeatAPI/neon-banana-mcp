@@ -2,6 +2,18 @@
 
 All notable changes to **BeatAPI/neon-banana-mcp** are documented in this file.
 
+## [2.1.0] - 2026-12-09
+
+### Live on BeatAPI (`nano-banana-3-beta` Production Contract & Verified Pricing)
+- Switched default model to BeatAPI's verified live gateway slug **`nano-banana-3-beta`** (1K `$0.025`, 2K `$0.025` 50% off, 4K `$0.035` 69% off, **8K `$0.05` — 85% off Google’s `$0.3402` list**).
+- Strictly aligned all request payloads with BeatAPI's live OpenAPI schema `NanoBanana3BetaImageRequest` (`additionalProperties: false`):
+  - `background`: `auto` | `opaque` | `transparent` (lowercase; PNG alpha)
+  - `upscale: true`: 2K/4K/8K content-preserving enlargement (automatically omits `prompt` and `aspect_ratio`)
+  - `layers: true`: 1K/2K PNG background + transparent foreground layer split (`prompt` optional)
+  - `documents`: 1–3 HTTPS PDF URLs; `videos`: 1 HTTPS MP4 or public YouTube URL
+  - `resolution`: `1K` | `2K` | `4K` | `8K` (`output_format` defaults to `jpeg` at 8K; pass `png` for PNG)
+- Updated Prompt Gallery references to **110+ source-linked cases** at [beatapi.io/nano-banana-3-prompts](https://beatapi.io/nano-banana-3-prompts).
+
 ## [2.0.0] - 2026-12-09
 
 ### Changed (Official Google Nano Banana 3 Launch Release)

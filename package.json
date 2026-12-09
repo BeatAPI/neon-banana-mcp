@@ -1,7 +1,7 @@
 {
   "name": "@beatapi/neon-banana-mcp",
-  "version": "2.0.0",
-  "description": "BeatAPI MCP server for Neon Banana: Official BeatAPI integration for Neon Banana / Google Nano Banana 3 (launched Dec 8, 2026): 512–8K images, native transparent PNG, layered SVG, masked edits & HEX/font control.",
+  "version": "2.1.0",
+  "description": "Live BeatAPI MCP server for Neon Banana (nano-banana-3-beta): 1K–8K from $0.025/img (up to 85% off Google list), transparent PNG, upscale, layer split, PDF & video inputs.",
   "type": "module",
   "main": "dist/index.js",
   "bin": {

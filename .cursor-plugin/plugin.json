@@ -1,7 +1,7 @@
 {
   "name": "neon-banana-mcp",
-  "description": "Official BeatAPI MCP server for Google Neon Banana (nano-banana-3: 512-8K, transparent PNG, layered SVG, masked edits).",
-  "version": "2.0.0",
+  "description": "Live BeatAPI MCP server for Neon Banana (nano-banana-3-beta: 1K-8K from $0.025/img, 8K $0.05, transparent PNG, upscale, layers, PDF/video).",
+  "version": "2.1.0",
   "author": {
     "name": "BeatAPI",
     "url": "https://beatapi.io"

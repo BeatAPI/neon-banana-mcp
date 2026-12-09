@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BeatAPI/neon-banana-mcp",
-  "description": "Official Google Nano Banana 3 MCP server via BeatAPI (512-8K, transparent PNG, layered SVG, masks).",
+  "description": "Live BeatAPI MCP server for Nano Banana 3 Beta (1K-8K from $0.025, 8K $0.05, transparent PNG, upscale, layers, PDF & video inputs).",
   "repository": {
     "url": "https://github.com/BeatAPI/neon-banana-mcp",
     "source": "github"
   },
-  "version": "2.0.0",
+  "version": "2.1.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@beatapi/neon-banana-mcp",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "transport": {
         "type": "stdio"
       },
@@ -24,7 +24,7 @@
         },
         {
           "name": "BEATAPI_MODEL",
-          "description": "Optional model ID override (defaults to nano-banana-3; also supports nano-banana-2.1, nano-banana-pro)",
+          "description": "Optional model ID override (defaults to nano-banana-3-beta; also supports nano-banana-2.1, nano-banana-pro)",
           "isRequired": false,
           "isSecret": false
         }
