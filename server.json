@@ -1,32 +1,36 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BeatAPI/neon-banana-mcp",
+  "title": "Neon Banana (Nano Banana 3) MCP — BeatAPI",
   "description": "Neon Banana (Nano Banana 3 Beta) MCP on BeatAPI: 1K-8K ($0.025-$0.05), transparent PNG & layers.",
+  "websiteUrl": "https://beatapi.io/nano-banana-3-api",
+  "icons": [
+    {
+      "src": "https://beatapi.io/logo-light.png",
+      "mimeType": "image/png",
+      "theme": "light"
+    },
+    {
+      "src": "https://beatapi.io/logo-dark.png",
+      "mimeType": "image/png",
+      "theme": "dark"
+    }
+  ],
   "repository": {
     "url": "https://github.com/BeatAPI/neon-banana-mcp",
     "source": "github"
   },
   "version": "2.1.0",
-  "packages": [
+  "remotes": [
     {
-      "registryType": "npm",
-      "identifier": "@beatapi/neon-banana-mcp",
-      "version": "2.1.0",
-      "transport": {
-        "type": "stdio"
-      },
-      "environmentVariables": [
+      "type": "streamable-http",
+      "url": "https://beatapi.io/mcp",
+      "headers": [
         {
-          "name": "BEATAPI_API_KEY",
-          "description": "BeatAPI Bearer key from https://beatapi.io/dashboard/apikeys",
+          "name": "Authorization",
+          "description": "Bearer <BEATAPI_API_KEY> from https://beatapi.io/dashboard/apikeys",
           "isRequired": true,
           "isSecret": true
-        },
-        {
-          "name": "BEATAPI_MODEL",
-          "description": "Optional model ID override (defaults to nano-banana-3-beta; also supports nano-banana-2.1, nano-banana-pro)",
-          "isRequired": false,
-          "isSecret": false
         }
       ]
     }
