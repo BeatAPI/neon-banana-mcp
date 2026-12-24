@@ -11,7 +11,7 @@
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-Listed-6366f1?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.BeatAPI%2Fneon-banana-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
-**[Connect to Hosted MCP](https://beatapi.io/mcp)** in any Streamable HTTP client with a private Bearer credential, or run this local TypeScript MCP server for dedicated **Nano Banana 3 Beta** tools and offline pricing inspection. [Client setup guide](https://docs.beatapi.io/integrations/mcp)
+**[Connect to Hosted MCP](https://beatapi.io/mcp)** in any Streamable HTTP client with a private Bearer credential, or run this local TypeScript MCP server for dedicated **Nano Banana 3 Beta** tools and offline pricing inspection. [Client setup guide](https://beatapi.io/docs/integrations/mcp)
 
 > **Live on BeatAPI (`nano-banana-3-beta`):** **Neon Banana** (Google Antigravity IDE codename) is live on BeatAPI as **`nano-banana-3-beta`** at **[beatapi.io/nano-banana-3-api](https://beatapi.io/nano-banana-3-api)** — **1K/2K `$0.025/img`** (50% off 2K), **4K `$0.035/img`** (69% off), **8K `$0.05/img`** (**85% off Google’s `$0.3402` list**). Supports `background: "transparent"`, `upscale: true`, `layers: true`, 1–3 PDF `documents`, and MP4/YouTube `videos`.
 
