@@ -18,7 +18,7 @@
 Production-ready **TypeScript Model Context Protocol (MCP) server** strictly matching BeatAPI's live **`nano-banana-3-beta`** OpenAPI contract (`POST /v1/images/tasks`, `additionalProperties: false`). Supports **1K–8K generation**, **native `background: "transparent"` PNG**, dedicated **`upscale: true` (2K–8K)**, **`layers: true` PNG layer splitting**, **1–3 PDF `documents`**, and **MP4/YouTube `videos`** inputs across **stdio** and **Streamable HTTP** (`/mcp`).
 
 - **Live Nano Banana 3 API Page & Playground (EN/ZH/JA/KO):** [beatapi.io/nano-banana-3-api](https://beatapi.io/nano-banana-3-api)
-- **110+ Source-Linked Prompt Gallery (EN/ZH/JA):** [beatapi.io/nano-banana-3-prompts](https://beatapi.io/nano-banana-3-prompts?utm_source=github&utm_medium=readme&utm_campaign=neon-banana-mcp) · [BeatAPI/awesome-nano-banana-3-prompts](https://github.com/BeatAPI/awesome-nano-banana-3-prompts)
+- **110+ Source-Linked Prompt Gallery (EN/ZH/JA):** [beatapi.io/nano-banana-3-prompts](https://beatapi.io/nano-banana-3-prompts?utm_source=github&utm_medium=referral&utm_campaign=neon-banana-mcp) · [BeatAPI/awesome-nano-banana-3-prompts](https://github.com/BeatAPI/awesome-nano-banana-3-prompts)
 - **Launch Guide & SDK Breakdown:** [What Is Nano Banana 3.0? Release Timeline, SDK 3.8.0 & Real Use Cases](https://beatapi.io/blog/what-is-nano-banana-3)
 - **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
 - **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys)
